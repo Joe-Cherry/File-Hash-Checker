@@ -1,4 +1,6 @@
 from scanner import scan_folder
+from hasher import calculate_hash
+from report import display_hash_result
 
 
 def main():
@@ -13,7 +15,14 @@ def main():
     print(f"\nFound {len(files)} file(s):\n")
 
     for file in files:
-        print(file)
+        
+        file_hash = calculate_hash(file)
+
+        if file_hash is None:
+            display_hash_result(file, None, "Failed to Hash")
+            continue
+
+        display_hash_result(file, file_hash, "Hashed Successfully")
 
 
 if __name__ == "__main__":
